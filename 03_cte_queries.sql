@@ -22,7 +22,7 @@ ORDER BY total_spent DESC;
 
 -- running total of monthly revenue, cte version
 WITH monthly_revenue AS (
-    SELECT strftime('%Y-%m', o.order_date) AS order_month,
+    SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS order_month,
            SUM(oi.quantity * p.price) AS revenue
     FROM orders o
     JOIN order_items oi ON o.order_id = oi.order_id
@@ -68,7 +68,7 @@ ORDER BY segment, rank_in_segment;
 
 -- month over month growth %, using LAG to get previous month's revenue
 WITH monthly_revenue AS (
-    SELECT strftime('%Y-%m', o.order_date) AS order_month,
+    SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS order_month,
            SUM(oi.quantity * p.price) AS revenue
     FROM orders o
     JOIN order_items oi ON o.order_id = oi.order_id
