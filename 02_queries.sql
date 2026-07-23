@@ -67,8 +67,7 @@ LEFT JOIN orders o ON c.customer_id = o.customer_id
 WHERE o.order_id IS NULL;
 
 -- 10. monthly revenue trend
--- note: strftime is sqlite. mysql -> DATE_FORMAT(order_date,'%Y-%m'), postgres -> TO_CHAR(order_date,'YYYY-MM')
-SELECT strftime('%Y-%m', o.order_date) AS order_month,
+SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS order_month,
        SUM(oi.quantity * p.price) AS monthly_revenue
 FROM orders o
 JOIN order_items oi ON o.order_id = oi.order_id
@@ -144,7 +143,7 @@ SELECT order_month,
        monthly_revenue,
        SUM(monthly_revenue) OVER (ORDER BY order_month) AS running_total_revenue
 FROM (
-    SELECT strftime('%Y-%m', o.order_date) AS order_month,
+    SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS order_month,
            SUM(oi.quantity * p.price) AS monthly_revenue
     FROM orders o
     JOIN order_items oi ON o.order_id = oi.order_id
